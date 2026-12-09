@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование переговорных</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Экран входа / регистрации -->
+  <main id="auth-view" class="auth" hidden>
+    <form id="auth-form" class="card auth-card" autocomplete="on">
+      <h1>Бронирование переговорных</h1>
+      <p class="muted" id="auth-subtitle">Войдите, чтобы забронировать комнату</p>
+      <label id="name-field" hidden>Имя
+        <input name="name" type="text" autocomplete="name" placeholder="Анна Лугинец">
+      </label>
+      <label>Email
+        <input name="email" type="email" required autocomplete="email" placeholder="anna@office.local">
+      </label>
+      <label>Пароль
+        <input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Не короче 6 символов">
+      </label>
+      <p class="error" id="auth-error" role="alert"></p>
+      <button class="btn primary" type="submit" id="auth-submit">Войти</button>
+      <button class="btn link" type="button" id="auth-toggle">Нет аккаунта? Зарегистрироваться</button>
+      <p class="muted hint">Демо: anna@office.local / user123 · admin@office.local / admin123</p>
+    </form>
+  </main>
+
+  <!-- Основное приложение -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">🗓️ <span>Переговорные</span></div>
+      <nav id="tabs" class="tabs">
+        <button data-tab="schedule" class="active">Расписание</button>
+        <button data-tab="rooms">Комнаты</button>
+        <button data-tab="mine">Мои брони</button>
+        <button data-tab="admin" id="tab-admin" hidden>Администрирование</button>
+      </nav>
+      <div class="user">
+        <span id="user-name"></span>
+        <span class="badge" id="user-role"></span>
+        <button class="btn small" id="logout">Выйти</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Расписание -->
+      <section id="tab-schedule" class="tab">
+        <div class="toolbar">
+          <button class="btn small" id="day-prev" aria-label="Предыдущий день">←</button>
+          <input type="date" id="day-input">
+          <button class="btn small" id="day-next" aria-label="Следующий день">→</button>
+          <button class="btn small" id="day-today">Сегодня</button>
+          <span class="spacer"></span>
+          <button class="btn primary" id="new-booking">+ Новая бронь</button>
+        </div>
+        <div class="card timeline-card">
+          <div class="timeline" id="timeline"></div>
+        </div>
+        <p class="muted hint">Нажмите на свободное место в строке комнаты, чтобы создать бронь. Нажмите на бронь, чтобы посмотреть детали.</p>
+      </section>
+
+      <!-- Комнаты и фильтры -->
+      <section id="tab-rooms" class="tab" hidden>
+        <form id="filters" class="card filters">
+          <label>Вместимость от
+            <input type="number" name="capacity" min="1" max="500" placeholder="чел.">
+          </label>
+          <label>Свободна в день
+            <input type="date" name="date">
+          </label>
+          <label>с
+            <input type="time" name="from" step="900">
+          </label>
+          <label>до
+            <input type="time" name="to" step="900">
+          </label>
+          <fieldset class="equip" id="equip-filter"></fieldset>
+          <div class="filter-actions">
+            <button class="btn primary" type="submit">Найти</button>
+            <button class="btn" type="reset" id="filters-reset">Сбросить</button>
+          </div>
+        </form>
+        <div id="rooms-grid" class="grid"></div>
+      </section>
+
+      <!-- Мои брони -->
+      <section id="tab-mine" class="tab" hidden>
+        <div class="card"><div id="mine-list"></div></div>
+      </section>
+
+      <!-- Администрирование -->
+      <section id="tab-admin" class="tab" hidden>
+        <div class="toolbar">
+          <h2>Комнаты</h2><span class="spacer"></span>
+          <button class="btn primary" id="room-add">+ Добавить комнату</button>
+        </div>
+        <div class="card table-wrap"><table id="admin-rooms"></table></div>
+        <h2>Все брони</h2>
+        <div class="card table-wrap"><table id="admin-bookings"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box card" role="dialog" aria-modal="true">
+      <button class="close" id="modal-close" aria-label="Закрыть">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
